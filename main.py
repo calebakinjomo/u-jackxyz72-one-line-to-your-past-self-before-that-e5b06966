@@ -33,7 +33,7 @@ def gate_ok(text):
         )
     if not text.strip():
         return False, "entry must not be whitespace-only"
-    if any(ord(ch) < 32 for ch in text):
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
         return False, "entry must be a single line (no control characters)"
     try:
         text.encode("utf-8")
